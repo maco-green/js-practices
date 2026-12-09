@@ -1,29 +1,6 @@
 import sqlite3 from "sqlite3";
+import { run, all } from "./db.js";
 const db = new sqlite3.Database(":memory:");
-
-function run(db, sql) {
-  return new Promise((resolve, reject) => {
-    db.run(sql, function (err) {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(this);
-      }
-    });
-  });
-}
-
-function all(db, sql) {
-  return new Promise((resolve, reject) => {
-    db.all(sql, function (err, rows) {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(rows);
-      }
-    });
-  });
-}
 
 run(
   db,
